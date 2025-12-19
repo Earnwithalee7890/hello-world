@@ -1,0 +1,17 @@
+{
+  "name": "stacks-contracts-deployment",
+  "version": "1.0.0",
+  "description": "Deploy 12 unique Clarity 4 contracts to Stacks mainnet",
+  "main": "deploy-all.js",
+  "scripts": {
+    "deploy": "node deploy-all.js",
+    "test": "echo \"Add tests here\""
+  },
+  "dependencies": {
+    "@stacks/transactions": "^6.13.0",
+    "@stacks/network": "^6.13.0"
+  },
+  "devDependencies": {
+    "dotenv": "^16.0.3"
+  }
+}
