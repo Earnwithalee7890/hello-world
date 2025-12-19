@@ -18,7 +18,7 @@
 
 (define-read-only (get-price)
     (let (
-        (age (- block-height (var-get last-update)))
+        (age (- stacks-block-height (var-get last-update)))
     )
         (if (<= age (var-get max-age))
             (ok (var-get price-stx-usd))
@@ -38,7 +38,7 @@
         (asserts! (is-reporter tx-sender) err-unauthorized)
         
         (map-set price-reports {reporter: tx-sender, round: round}
-            {price: price, timestamp: block-height}
+            {price: price, timestamp: stacks-block-height}
         )
         (ok true)
     )
@@ -53,7 +53,7 @@
         (asserts! (is-eq tx-sender contract-owner) err-unauthorized)
         
         (var-set price-stx-usd median-price)
-        (var-set last-update block-height)
+        (var-set last-update stacks-block-height)
         (var-set current-round (+ round u1))
         (ok median-price)
     )

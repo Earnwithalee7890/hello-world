@@ -54,8 +54,8 @@
         
         (map-set funding-rounds round-id {
             matching-pool: matching-pool,
-            start-height: block-height,
-            end-height: (+ block-height duration-blocks),
+            start-height: stacks-block-height,
+            end-height: (+ stacks-block-height duration-blocks),
             total-contributions: u0,
             active: true
         })
@@ -76,7 +76,7 @@
         (round (unwrap! (get-round round-id) err-not-found))
     )
         (asserts! (get active round) err-round-not-active)
-        (asserts! (< block-height (get end-height round)) err-round-ended)
+        (asserts! (< stacks-block-height (get end-height round)) err-round-ended)
         
         (ok (map-set projects {round-id: round-id, project-id: project-id}
             {
@@ -99,7 +99,7 @@
             (map-get? contributions {round-id: round-id, project-id: project-id, contributor: tx-sender})))
     )
         (asserts! (get active round) err-round-not-active)
-        (asserts! (< block-height (get end-height round)) err-round-ended)
+        (asserts! (< stacks-block-height (get end-height round)) err-round-ended)
         
         (try! (stx-transfer? amount tx-sender (as-contract tx-sender)))
         
@@ -126,7 +126,7 @@
         (round (unwrap! (get-round round-id) err-not-found))
     )
         (asserts! (is-eq tx-sender contract-owner) err-not-found)
-        (asserts! (>= block-height (get end-height round)) err-round-ended)
+        (asserts! (>= stacks-block-height (get end-height round)) err-round-ended)
         
         ;; In production, calculate quadratic matching using sqrt formula
         (ok (map-set funding-rounds round-id (merge round {active: false})))

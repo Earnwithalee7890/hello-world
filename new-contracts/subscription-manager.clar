@@ -33,7 +33,7 @@
         (let (
             (next-payment (+ (get last-payment sub) (get period-length sub)))
         )
-            (and (get active sub) (>= block-height next-payment))
+            (and (get active sub) (>= stacks-block-height next-payment))
         )
         false
     )
@@ -53,8 +53,8 @@
             provider: provider,
             amount-per-period: amount,
             period-length: period-blocks,
-            start-height: block-height,
-            last-payment: block-height,
+            start-height: stacks-block-height,
+            last-payment: stacks-block-height,
             active: true,
             total-paid: u0
         })
@@ -78,7 +78,7 @@
         
         (ok (map-set subscriptions sub-id 
             (merge sub {
-                last-payment: block-height,
+                last-payment: stacks-block-height,
                 total-paid: (+ (get total-paid sub) (get amount-per-period sub))
             })
         ))

@@ -39,7 +39,7 @@
 (define-read-only (has-valid-license (ip-id uint) (licensee principal))
     (match (get-license ip-id licensee)
         license
-        (>= (get expires-at license) block-height)
+        (>= (get expires-at license) stacks-block-height)
         false
     )
 )
@@ -60,7 +60,7 @@
             title: title,
             description: description,
             ipfs-hash: ipfs-hash,
-            registered-at: block-height,
+            registered-at: stacks-block-height,
             license-type: license-type,
             royalty-percent: royalty-percent
         })
@@ -83,8 +83,8 @@
         
         (ok (map-set ip-licenses {ip-id: ip-id, licensee: tx-sender}
             {
-                granted-at: block-height,
-                expires-at: (+ block-height duration-blocks),
+                granted-at: stacks-block-height,
+                expires-at: (+ stacks-block-height duration-blocks),
                 fee-paid: license-fee
             }
         ))

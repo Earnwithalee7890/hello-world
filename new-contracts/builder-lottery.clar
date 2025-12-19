@@ -45,8 +45,8 @@
     )
         (map-set lotteries lottery-id {
             prize-pool: u0,
-            start-height: block-height,
-            end-height: (+ block-height duration-blocks),
+            start-height: stacks-block-height,
+            end-height: (+ stacks-block-height duration-blocks),
             total-tickets: u0,
             drawn: false,
             winner: none
@@ -63,7 +63,7 @@
         (ticket-id (get total-tickets lottery))
         (user-ticket-list (get-user-tickets lottery-id tx-sender))
     )
-        (asserts! (< block-height (get end-height lottery)) err-lottery-ended)
+        (asserts! (< stacks-block-height (get end-height lottery)) err-lottery-ended)
         
         (try! (stx-transfer? (var-get ticket-price) tx-sender (as-contract tx-sender)))
         
@@ -87,11 +87,11 @@
         (lottery (unwrap! (get-lottery lottery-id) err-not-ended))
         (total-tickets (get total-tickets lottery))
         ;; Use block height as randomness source (not secure for production)
-        (winning-ticket (mod (+ block-height u12345) total-tickets))
+        (winning-ticket (mod (+ stacks-block-height u12345) total-tickets))
         (winner (unwrap! (map-get? tickets {lottery-id: lottery-id, ticket-id: winning-ticket}) 
             err-not-ended))
     )
-        (asserts! (>= block-height (get end-height lottery)) err-not-ended)
+        (asserts! (>= stacks-block-height (get end-height lottery)) err-not-ended)
         (asserts! (not (get drawn lottery)) err-already-drawn)
         
         (map-set lotteries lottery-id 

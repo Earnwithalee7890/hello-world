@@ -63,7 +63,7 @@
     )
         (asserts! (not (get filled job)) err-already-filled)
         (ok (map-set applications {job-id: job-id, applicant: tx-sender}
-            {proposal: proposal, applied-at: block-height}
+            {proposal: proposal, applied-at: stacks-block-height}
         ))
     )
 )

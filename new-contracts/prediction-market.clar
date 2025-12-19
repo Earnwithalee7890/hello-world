@@ -70,7 +70,7 @@
     )
         (map-set markets market-id {
             question: question,
-            end-height: (+ block-height duration-blocks),
+            end-height: (+ stacks-block-height duration-blocks),
             yes-pool: u0,
             no-pool: u0,
             resolved: false,
@@ -86,7 +86,7 @@
         (market (unwrap! (get-market market-id) err-not-found))
         (position (get-position market-id tx-sender))
     )
-        (asserts! (< block-height (get end-height market)) err-market-closed)
+        (asserts! (< stacks-block-height (get end-height market)) err-market-closed)
         (asserts! (not (get resolved market)) err-already-resolved)
         
         (try! (stx-transfer? amount tx-sender (as-contract tx-sender)))
@@ -112,7 +112,7 @@
         (market (unwrap! (get-market market-id) err-not-found))
     )
         (asserts! (is-eq tx-sender contract-owner) err-not-found)
-        (asserts! (>= block-height (get end-height market)) err-market-closed)
+        (asserts! (>= stacks-block-height (get end-height market)) err-market-closed)
         (asserts! (not (get resolved market)) err-already-resolved)
         
         (ok (map-set markets market-id 

@@ -29,12 +29,12 @@
 (define-read-only (calculate-vested (schedule-id uint))
     (match (get-vesting schedule-id)
         schedule
-        (if (< block-height (get cliff-height schedule))
+        (if (< stacks-block-height (get cliff-height schedule))
             u0
-            (if (>= block-height (get end-height schedule))
+            (if (>= stacks-block-height (get end-height schedule))
                 (get total-amount schedule)
                 (let (
-                    (elapsed (- block-height (get start-height schedule)))
+                    (elapsed (- stacks-block-height (get start-height schedule)))
                     (duration (- (get end-height schedule) (get start-height schedule)))
                     (vested (/ (* (get total-amount schedule) elapsed) duration))
                 )
@@ -54,7 +54,7 @@
 )
     (let (
         (schedule-id (var-get vesting-nonce))
-        (start block-height)
+        (start stacks-block-height)
         (cliff (+ start cliff-blocks))
         (end (+ start duration-blocks))
     )
@@ -80,7 +80,7 @@
         (claimable (- vested (get claimed-amount schedule)))
     )
         (asserts! (is-eq tx-sender (get beneficiary schedule)) err-not-authorized)
-        (asserts! (>= block-height (get cliff-height schedule)) err-too-early)
+        (asserts! (>= stacks-block-height (get cliff-height schedule)) err-too-early)
         (asserts! (> claimable u0) err-already-claimed)
         
         (map-set vesting-schedules schedule-id 

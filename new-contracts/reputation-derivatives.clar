@@ -47,7 +47,7 @@
             builder: builder,
             predicted-score: predicted-score,
             stake: stake,
-            expiry-height: (+ block-height duration-blocks),
+            expiry-height: (+ stacks-block-height duration-blocks),
             settled: false,
             payout: u0
         })
@@ -74,7 +74,7 @@
             )
         ))
     )
-        (asserts! (>= block-height (get expiry-height position)) err-not-found)
+        (asserts! (>= stacks-block-height (get expiry-height position)) err-not-found)
         (asserts! (not (get settled position)) err-not-found)
         
         (map-set reputation-positions position-id 
